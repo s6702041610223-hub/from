@@ -28,10 +28,10 @@ export default function Form() {
 
   const handleSubmit = () => {
     if (!data.name.trim() || !data.email.trim() || !data.dept || !data.gender) {
-      Alert.alert("ข้อมูลไม่ครบ", "กรุณากรอกชื่อ, อีเมล, เลือกภาควิชา และเพศ");
+      Alert.alert("Missing Information", "Please fill in your name, email, department, and gender.");
       return;
     }
-    Alert.alert("ส่งข้อมูลสำเร็จ", JSON.stringify(data, null, 2));
+    Alert.alert("Submitted Successfully", JSON.stringify(data, null, 2));
   };
 
   return (
@@ -40,17 +40,17 @@ export default function Form() {
         <Text style={styles.title}>Student Registration</Text>
 
         <View style={styles.field}>
-          <Text style={styles.label}>ชื่อ-นามสกุล</Text>
+          <Text style={styles.label}>Full Name</Text>
           <TextInput
             style={styles.input}
-            placeholder="กรอกชื่อ-นามสกุล"
+            placeholder="Enter your full name"
             value={data.name}
             onChangeText={(text) => updateField("name", text)}
           />
         </View>
 
         <View style={styles.field}>
-          <Text style={styles.label}>อีเมล</Text>
+          <Text style={styles.label}>Email</Text>
           <TextInput
             style={styles.input}
             placeholder="example@email.com"
@@ -62,7 +62,7 @@ export default function Form() {
         </View>
 
         <View style={styles.field}>
-          <Text style={styles.label}>ภาควิชา</Text>
+          <Text style={styles.label}>Department</Text>
           <Dropdown
             style={styles.dropdown}
             placeholderStyle={styles.dropdownText}
@@ -77,7 +77,7 @@ export default function Form() {
         </View>
 
         <View style={styles.field}>
-          <Text style={styles.label}>ชั้นปี</Text>
+          <Text style={styles.label}>Year</Text>
           <RadioButton.Group
             onValueChange={(value) => updateField("year", value)}
             value={data.year}
@@ -86,7 +86,7 @@ export default function Form() {
               {["1", "2", "3", "4"].map((year) => (
                 <View key={year} style={styles.radioOption}>
                   <RadioButton value={year} color="#2563eb" />
-                  <Text style={styles.radioLabel}>ปี {year}</Text>
+                  <Text style={styles.radioLabel}>Year {year}</Text>
                 </View>
               ))}
             </View>
@@ -94,16 +94,16 @@ export default function Form() {
         </View>
 
         <View style={styles.field}>
-          <Text style={styles.label}>เพศ</Text>
+          <Text style={styles.label}>Gender</Text>
           <RadioButton.Group
             onValueChange={(value) => updateField("gender", value)}
             value={data.gender}
           >
             <View style={styles.radioRow}>
               {[
-                { label: "ชาย", value: "male" },
-                { label: "หญิง", value: "female" },
-                { label: "อื่นๆ", value: "other" },
+                { label: "Male", value: "male" },
+                { label: "Female", value: "female" },
+                { label: "Other", value: "other" },
               ].map((option) => (
                 <View key={option.value} style={styles.radioOption}>
                   <RadioButton value={option.value} color="#2563eb" />
@@ -115,7 +115,7 @@ export default function Form() {
         </View>
 
         <View style={styles.switchRow}>
-          <Text style={styles.label}>สมัครรับข่าวสาร</Text>
+          <Text style={styles.label}>Subscribe to Newsletter</Text>
           <Switch
             value={data.subscribe}
             onValueChange={(value) => updateField("subscribe", value)}
@@ -127,7 +127,7 @@ export default function Form() {
           style={({ pressed }) => [styles.submitButton, pressed && styles.submitButtonPressed]}
           onPress={handleSubmit}
         >
-          <Text style={styles.submitText}>ส่งข้อมูล</Text>
+          <Text style={styles.submitText}>Submit</Text>
         </Pressable>
       </ScrollView>
     </SafeAreaView>
